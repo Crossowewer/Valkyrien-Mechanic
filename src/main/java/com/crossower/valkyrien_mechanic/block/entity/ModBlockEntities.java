@@ -4,6 +4,8 @@ import com.crossower.valkyrien_mechanic.ValkyrienMechanic;
 import com.crossower.valkyrien_mechanic.block.ModBlocks;
 import com.crossower.valkyrien_mechanic.block.custom.BearingBlock;
 import com.crossower.valkyrien_mechanic.block.custom.GasEngineBlock;
+import com.crossower.valkyrien_mechanic.block.custom.LogicGateBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -44,6 +46,11 @@ public class ModBlockEntities
     public static final RegistryObject<BlockEntityType<SeatBlockEntity>> SEAT_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("seat_block_entity",
                     () -> BlockEntityType.Builder.of(SeatBlockEntity::new, ModBlocks.SEAT.get())
+                            .build(null));
+
+    public static final RegistryObject<BlockEntityType<LogicGateBlockEntity>> LOGIC_GATE_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("logic_gate_block_entity",
+                    () -> BlockEntityType.Builder.of(LogicGateBlockEntity::new, ModBlocks.LOGIC_GATE.get())
                             .build(null));
 
     public static void register(IEventBus eventBus)

@@ -22,11 +22,11 @@ public class ModCreativeTab
                         output.accept(ModBlocks.BEARING.get());
                         output.accept(ModBlocks.SWITCH.get());
                         output.accept(ModBlocks.BUTTON.get());
+                        output.accept(ModBlocks.LOGIC_GATE.get());
                         output.accept(ModBlocks.GAS_ENGINE.get());
                         output.accept(ModBlocks.THRUSTER.get());
                         output.accept(ModBlocks.SEAT.get());
                         output.accept(ModItems.CONNECTOR_TOOL.get());
-
                     })
                     .build());
 

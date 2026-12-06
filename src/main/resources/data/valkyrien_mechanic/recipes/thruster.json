@@ -1,25 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " . ",
-    "#M#",
-    "IFI"
+    "#P#",
+    "=/=",
+    "# #"
   ],
   "key": {
-    ".": {
-      "item": "minecraft:redstone"
-    },
     "#": {
       "item": "minecraft:iron_ingot"
     },
-    "M": {
-      "item": "minecraft:magma_cream"
+    "P": {
+      "item": "minecraft:piston"
     },
-    "I": {
-      "item": "minecraft:iron_bars"
+    "=": {
+      "item": "minecraft:copper_ingot"
     },
-    "F": {
-      "item": "minecraft:flint_and_steel"
+    "/": {
+      "item": "minecraft:blaze_rod"
     }
   },
   "result": {

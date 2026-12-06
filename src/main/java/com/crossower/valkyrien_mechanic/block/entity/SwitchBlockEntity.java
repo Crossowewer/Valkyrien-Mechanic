@@ -22,6 +22,7 @@ public class SwitchBlockEntity extends PortBlockEntity
         return List.of(ConnectionSystem.Port.output(
                 0,
                 ConnectionSystem.SignalType.LOGIC,
+                0xFFEA297A,
                 getX(face, dir),
                 getY(face, dir),
                 getZ(face, dir)

@@ -29,6 +29,7 @@ public class ThrusterBlockEntity extends PortBlockEntity implements BlockEntityP
             0, ConnectionSystem.SignalType.THRUSTER,
             Set.of(ConnectionSystem.SignalType.LOGIC,
                     ConnectionSystem.SignalType.CONTROL_SEAT),
+            0xFFFF8000,
             0.5f,0.5f, 0.5f));
 
     @Override

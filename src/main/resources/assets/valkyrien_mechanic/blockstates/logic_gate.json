@@ -1,0 +1,304 @@
+{
+  "variants": {
+    "facing=up,logic_type=0,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_and"
+    },
+    "facing=up,logic_type=0,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_and_powered"
+    },
+    "facing=up,logic_type=1,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_or"
+    },
+    "facing=up,logic_type=1,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_or_powered"
+    },
+    "facing=up,logic_type=2,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor"
+    },
+    "facing=up,logic_type=2,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor_powered"
+    },
+    "facing=up,logic_type=3,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand"
+    },
+    "facing=up,logic_type=3,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand_powered"
+    },
+    "facing=up,logic_type=4,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor"
+    },
+    "facing=up,logic_type=4,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor_powered"
+    },
+    "facing=up,logic_type=5,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor"
+    },
+    "facing=up,logic_type=5,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor_powered"
+    },
+    "facing=down,logic_type=0,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_and",
+      "x": 180
+    },
+    "facing=down,logic_type=0,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_and_powered",
+      "x": 180
+    },
+    "facing=down,logic_type=1,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_or",
+      "x": 180
+    },
+    "facing=down,logic_type=1,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_or_powered",
+      "x": 180
+    },
+    "facing=down,logic_type=2,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor",
+      "x": 180
+    },
+    "facing=down,logic_type=2,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor_powered",
+      "x": 180
+    },
+    "facing=down,logic_type=3,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand",
+      "x": 180
+    },
+    "facing=down,logic_type=3,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand_powered",
+      "x": 180
+    },
+    "facing=down,logic_type=4,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor",
+      "x": 180
+    },
+    "facing=down,logic_type=4,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor_powered",
+      "x": 180
+    },
+    "facing=down,logic_type=5,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor",
+      "x": 180
+    },
+    "facing=down,logic_type=5,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor_powered",
+      "x": 180
+    },
+    "facing=north,logic_type=0,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_and",
+      "x": 270
+    },
+    "facing=north,logic_type=0,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_and_powered",
+      "x": 270
+    },
+    "facing=north,logic_type=1,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_or",
+      "x": 270
+    },
+    "facing=north,logic_type=1,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_or_powered",
+      "x": 270
+    },
+    "facing=north,logic_type=2,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor",
+      "x": 270
+    },
+    "facing=north,logic_type=2,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor_powered",
+      "x": 270
+    },
+    "facing=north,logic_type=3,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand",
+      "x": 270
+    },
+    "facing=north,logic_type=3,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand_powered",
+      "x": 270
+    },
+    "facing=north,logic_type=4,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor",
+      "x": 270
+    },
+    "facing=north,logic_type=4,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor_powered",
+      "x": 270
+    },
+    "facing=north,logic_type=5,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor",
+      "x": 270
+    },
+    "facing=north,logic_type=5,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor_powered",
+      "x": 270
+    },
+    "facing=south,logic_type=0,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_and",
+      "x": 90
+    },
+    "facing=south,logic_type=0,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_and_powered",
+      "x": 90
+    },
+    "facing=south,logic_type=1,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_or",
+      "x": 90
+    },
+    "facing=south,logic_type=1,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_or_powered",
+      "x": 90
+    },
+    "facing=south,logic_type=2,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor",
+      "x": 90
+    },
+    "facing=south,logic_type=2,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor_powered",
+      "x": 90
+    },
+    "facing=south,logic_type=3,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand",
+      "x": 90
+    },
+    "facing=south,logic_type=3,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand_powered",
+      "x": 90
+    },
+    "facing=south,logic_type=4,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor",
+      "x": 90
+    },
+    "facing=south,logic_type=4,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor_powered",
+      "x": 90
+    },
+    "facing=south,logic_type=5,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor",
+      "x": 90
+    },
+    "facing=south,logic_type=5,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor_powered",
+      "x": 90
+    },
+    "facing=east,logic_type=0,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_and",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=0,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_and_powered",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=1,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_or",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=1,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_or_powered",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=2,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=2,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor_powered",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=3,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=3,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand_powered",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=4,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=4,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor_powered",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=5,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,logic_type=5,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor_powered",
+      "x": 270,
+      "y": 90
+    },
+    "facing=west,logic_type=0,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_and",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=0,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_and_powered",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=1,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_or",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=1,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_or_powered",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=2,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=2,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xor_powered",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=3,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=3,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nand_powered",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=4,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=4,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_nor_powered",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=5,powered=false": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,logic_type=5,powered=true": {
+      "model": "valkyrien_mechanic:block/logic_gate_xnor_powered",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

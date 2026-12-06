@@ -1,25 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " L ",
-    "#B#",
-    "=F="
+    "#F#",
+    "=f=",
+    "#P#"
   ],
   "key": {
-    "L": {
-      "item": "minecraft:lever"
-    },
     "#": {
-      "item": "minecraft:iron_bars"
-    },
-    "B": {
-      "item": "minecraft:blast_furnace"
-    },
-    "=": {
       "item": "minecraft:iron_ingot"
     },
     "F": {
       "item": "minecraft:flint_and_steel"
+    },
+    "=": {
+      "item": "minecraft:copper_ingot"
+    },
+    "f": {
+      "item": "minecraft:furnace"
+    },
+    "P": {
+      "item": "minecraft:piston"
     }
   },
   "result": {

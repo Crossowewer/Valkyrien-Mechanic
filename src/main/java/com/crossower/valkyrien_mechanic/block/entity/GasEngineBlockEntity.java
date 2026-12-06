@@ -22,6 +22,7 @@ public class GasEngineBlockEntity extends PortBlockEntity implements ConnectionS
         return List.of(ConnectionSystem.Port.both(0, ConnectionSystem.SignalType.MOTOR,
                 Set.of(ConnectionSystem.SignalType.LOGIC,
                         ConnectionSystem.SignalType.CONTROL_SEAT),
+                0xFFFF8000,
                 0.5f, 0.5f, 0.5f));
     }
 

@@ -70,7 +70,7 @@ public final class ConnectorClient
             ConnectionSystem.Port port = ConnectionSystem.portById(be.getPorts(),  pressed.id());
             if (port == null || port.type() != ConnectionSystem.PortType.INPUT) return null;
 
-            ConnectionSystem.PortLinks.Link link = be.getLinks().all().get(pressed.id());
+            ConnectionSystem.PortLinks.Link link = be.getLinks().all().get(ConnectionSystem.PortLinks.slotKey(pressed.id(), 0));
             if (link != null) {
                 return new ConnectionSystem.PortRef(link.resolve(pressed.pos()), link.sourcePort());
             }

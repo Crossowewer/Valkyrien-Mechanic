@@ -25,7 +25,7 @@ public class SeatBlockEntity extends PortBlockEntity implements ConnectionSystem
 
     private static final List<ConnectionSystem.Port> PORTS = List.of(
             //ConnectionSystem.Port.input(0, ConnectionSystem.SignalType.LOGIC, Set.of(ConnectionSystem.SignalType.LOGIC), 0.5f, 0.2f, 0.5f),
-            ConnectionSystem.Port.output(1, ConnectionSystem.SignalType.CONTROL_SEAT, 0.5f, 0.2f, 0.5f));
+            ConnectionSystem.Port.output(1, ConnectionSystem.SignalType.CONTROL_SEAT, 0xFF7DF800, 0.5f, 0.2f, 0.5f));
 
     private volatile float throttle = 0f;
     private volatile float steer = 0f;

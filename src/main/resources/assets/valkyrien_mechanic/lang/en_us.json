@@ -7,6 +7,7 @@
   "block.valkyrien_mechanic.bearing": "Bearing",
   "block.valkyrien_mechanic.gas_engine": "Gas engine",
   "block.valkyrien_mechanic.seat": "Seat",
+  "block.valkyrien_mechanic.logic_gate": "Logic gate",
 
   "creativetab.mechanic_tab": "Valkyrien Mechanic",
 
@@ -38,7 +39,15 @@
     "tooltip.valkyrien_mechanic.connector_tool.detail1": "> LMB to drag connection from one port to another",
     "tooltip.valkyrien_mechanic.connector_tool.detail2": "> RMB to interact with a port and change it's properties",
 
-  "tooltip.valkyrien_mechanic.switch.summary": "A logic output",
+    "tooltip.valkyrien_mechanic.switch.summary": "A logic output",
 
-  "tooltip.valkyrien_mechanic.button.summary": "A logic output"
+    "tooltip.valkyrien_mechanic.button.summary": "A logic output",
+
+  "tooltip.valkyrien_mechanic.logic_gate.summary": "A gate that processes logic signals, with 6 different modes",
+  "tooltip.valkyrien_mechanic.logic_gate.detail1": "> AND: Active if all of the linked inputs are active",
+  "tooltip.valkyrien_mechanic.logic_gate.detail2": "> OR: Active if any of the linked inputs are active",
+  "tooltip.valkyrien_mechanic.logic_gate.detail3": "> XOR: Active if only one of the linked inputs are active",
+  "tooltip.valkyrien_mechanic.logic_gate.detail4": "> NAND: Active if any of the linked inputs are inactive",
+  "tooltip.valkyrien_mechanic.logic_gate.detail5": "> NOR: Active if all of the linked inputs are inactive",
+  "tooltip.valkyrien_mechanic.logic_gate.detail6": "> XNOR: Active if an even number of linked inputs are active"
 }

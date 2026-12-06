@@ -27,42 +27,30 @@ public class ConnectionSystem
     }
 
     public enum SignalType {
-        LOGIC(0xFFEA297A),
-        BEARING(0xFF3296FF),
-        MOTOR(0xFFFF8000),
-        SEAT(0xFF0DA02A),
-        CONTROL_SEAT(0xFF7DF800),
-        CONTROLLER(0xFF7A31C2),
-        THRUSTER(0xFFFF8000);
-
-        public final int color;
-
-        SignalType(int color)
-        {
-            this.color = color;
-        }
+        LOGIC,
+        BEARING,
+        MOTOR,
+        SEAT,
+        CONTROL_SEAT,
+        CONTROLLER,
+        THRUSTER;
     }
 
-    public record Port(int id, PortType type, SignalType signal, Set<SignalType> accepts, float x, float y, float z)
+    public record Port(int id, PortType type, SignalType signal, Set<SignalType> accepts, int color, float x, float y, float z)
     {
-        public Port(int id, PortType type, SignalType signal, float x, float y, float z)
+        public static Port output(int id, SignalType emits, int color, float x, float y, float z)
         {
-            this(id, type, signal, type == PortType.INPUT ? Set.of(signal) : Set.of(), x, y, z);
+            return new  Port(id, PortType.OUTPUT, emits, Set.of(), color,  x, y, z);
         }
 
-        public static Port output(int id, SignalType emits, float x, float y, float z)
+        public static Port input(int id, SignalType kind, Set<SignalType> accepts, int color, float x, float y, float z)
         {
-            return new  Port(id, PortType.OUTPUT, emits, Set.of(), x, y, z);
+            return new Port(id, PortType.INPUT, kind, accepts, color, x, y, z);
         }
 
-        public static Port input(int id, SignalType kind , Set<SignalType> accepts, float x, float y, float z)
+        public static Port both(int id, SignalType kind, Set<SignalType> accepts, int color, float x, float y, float z)
         {
-            return new Port(id, PortType.INPUT, kind, accepts, x, y, z);
-        }
-
-        public static Port both(int id, SignalType kind, Set<SignalType> accepts, float x, float y, float z)
-        {
-            return new Port(id, PortType.BOTH, kind, accepts, x, y, z);
+            return new Port(id, PortType.BOTH, kind, accepts, color, x, y, z);
         }
     }
 
@@ -78,6 +66,8 @@ public class ConnectionSystem
         default void onPortUse(int portId, ServerPlayer player) {}
 
         UUID getUid();
+
+        default int maxSources(int portId) { return 1; }
     }
 
     public interface RotationSource
@@ -93,6 +83,16 @@ public class ConnectionSystem
     }
 
     public static class PortLinks {
+
+        public static final int SLOTS = 16;
+        public static int slotKey(int portId, int slot) { return portId * SLOTS + slot; }
+        public static int portOf(int key) { return key / SLOTS; }
+
+        private static boolean sameLink(Link l, BlockPos stored, int sourcePort, long sourceShip, UUID uid)
+        {
+            return l.offset().equals(stored) && l.sourcePort() == sourcePort && l.sourceShip() == sourceShip && uid.equals(l.sourceUid());
+        }
+
         public record Link(BlockPos offset, int sourcePort, long sourceShip, UUID sourceUid)
         {
             public static final long SAME_SPACE = -1;
@@ -204,12 +204,31 @@ public class ConnectionSystem
                 storedShip = spaceOut;
             }
 
-            Link existing = inBe.getLinks().all().get(in.id());
-            boolean sameLink = existing != null && existing.offset().equals(stored)
-                    && existing.sourcePort() == out.id() && existing.sourceShip() == storedShip
-                    && outUid.equals(existing.sourceUid());
-            if (sameLink) inBe.getLinks().remove(in.id());
-            else inBe.getLinks().set(in.id(), stored, out.id(), storedShip, outUid);
+            int port = in.id();
+            int max = inBe.maxSources(port);
+            if (max == 1)
+            {
+                int key = slotKey(port, 0);
+                Link existing = inBe.getLinks().all().get(key);
+                if (existing != null && sameLink(existing, stored, out.id(), storedShip, outUid))
+                    inBe.getLinks().remove(key);
+                else
+                    inBe.getLinks().set(key, stored, out.id(), storedShip, outUid);
+            }
+            else
+            {
+                Integer sameKey = null, freeKey = null;
+                for (int slot = 0; slot < max; slot++)
+                {
+                    int key = slotKey(port, slot);
+                    Link existing = inBe.getLinks().all().get(key);
+                    if (existing == null) { if (freeKey == null) freeKey = key; }
+                    else if (sameLink(existing, stored, out.id(), storedShip, outUid)) sameKey = key;
+                }
+                if (sameKey != null) inBe.getLinks().remove(sameKey);
+                else if (freeKey != null) inBe.getLinks().set(freeKey, stored, out.id(), storedShip, outUid);
+                else return;
+            }
             inBe.onLinksChanged();
         }
 
@@ -234,7 +253,7 @@ public class ConnectionSystem
             if (be == null) return;
             Port p = portById(be.getPorts(), ref.id());
             if (p == null || p.type() == PortType.OUTPUT) return;
-            if (be.getLinks().remove(ref.id())) be.onLinksChanged();
+            if (be.getLinks().all().keySet().removeIf(k -> PortLinks.portOf(k) == ref.id())) be.onLinksChanged();
         }
 
         private static ConnectableBlockEntity find(Level level, PortRef ref) {

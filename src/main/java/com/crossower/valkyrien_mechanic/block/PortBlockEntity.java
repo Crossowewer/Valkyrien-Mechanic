@@ -89,24 +89,37 @@ public class PortBlockEntity extends BlockEntity implements ConnectionSystem.Con
     {
         if (level == null) return;
         boolean changed = false;
-        for (Integer inPort : new ArrayList<>(getLinks().all().keySet()))
+        for (Integer key : new ArrayList<>(getLinks().all().keySet()))
         {
-            ConnectionSystem.PortLinks.Link link = getLinks().all().get(inPort);
+            ConnectionSystem.PortLinks.Link link = getLinks().all().get(key);
             BlockPos srcPos = link.resolve(worldPosition);
             if (!level.hasChunkAt(srcPos)) continue;
-            boolean valid = level.getBlockEntity(srcPos) instanceof ConnectionSystem.ConnectableBlockEntity src && src.getUid().equals(link.sourceUid());
-            if (valid) {
-                lostPorts.remove(inPort);
+            boolean valid = level.getBlockEntity(srcPos) instanceof ConnectionSystem.ConnectableBlockEntity src
+                    && src.getUid().equals(link.sourceUid());
+            int port = ConnectionSystem.PortLinks.portOf(key);
+            if (valid)
+            {
+                lostPorts.remove(port);
             }
-            else {
-                getLinks().remove(inPort);
-                lostPorts.add(inPort);
-                lastInputs.put(inPort, 0f);
-                onInputChanged(inPort, 0f);
+            else
+            {
+                getLinks().remove(key);
+                lostPorts.add(port);
                 changed = true;
             }
         }
-        if (changed) onLinksChanged();
+        if (changed)
+        {
+            for (int port : lostPorts)
+            {
+                if (!isLinked(port))
+                {
+                    lastInputs.put(port, 0f);
+                    onInputChanged(port, 0f);
+                }
+            }
+            onLinksChanged();
+        }
     }
 
     public void serverTick()
@@ -125,7 +138,7 @@ public class PortBlockEntity extends BlockEntity implements ConnectionSystem.Con
     }
 
     private float readInput(int portId) {
-        ConnectionSystem.PortLinks.Link link = getLinks().all().get(portId);
+        ConnectionSystem.PortLinks.Link link = getLinks().all().get(ConnectionSystem.PortLinks.slotKey(portId, 0));
         if (link == null) return 0f;
         BlockPos srcPos = link.resolve(worldPosition);
         if (!level.hasChunkAt(srcPos)) return lastInputs.getOrDefault(portId, 0f);
@@ -145,24 +158,49 @@ public class PortBlockEntity extends BlockEntity implements ConnectionSystem.Con
     }
 
     @Override
-    public void onPortUse(int portId, ServerPlayer player) {
-        if (getLinks().remove(portId)) onLinksChanged();
+    public void onPortUse(int portId, ServerPlayer player)
+    {
+        if (getLinks().all().keySet().removeIf(k -> ConnectionSystem.PortLinks.portOf(k) == portId))
+            onLinksChanged();
     }
 
     @Nullable
     protected ConnectionSystem.ConnectableBlockEntity getSource(int inputPortID)
     {
-        ConnectionSystem.PortLinks.Link link = getLinks().all().get(inputPortID);
+        ConnectionSystem.PortLinks.Link link = getLinks().all().get(ConnectionSystem.PortLinks.slotKey(inputPortID, 0));
         if (link == null || level == null) return null;
         BlockPos srcPos = link.resolve(worldPosition);
         if (!level.hasChunkAt(srcPos)) return null;
         return level.getBlockEntity(srcPos) instanceof  ConnectionSystem.ConnectableBlockEntity con ? con : null;
     }
 
-    //Losing ports fix (thx bricky)
+    protected boolean isLinked(int portId)
+    {
+        for (Integer key : getLinks().all().keySet())
+            if (ConnectionSystem.PortLinks.portOf(key) == portId) return true;
+        return false;
+    }
+
+    protected boolean isSignalControlled(int portId)
+    {
+        return isLinked(portId) || lostPorts.contains(portId);
+    }
+
+    protected List<Float> readInputs(int portId)
+    {
+        List<Float> values = new ArrayList<>();
+        if (level == null) return values;
+        for (Map.Entry<Integer, ConnectionSystem.PortLinks.Link> e : getLinks().all().entrySet())
+        {
+            if (ConnectionSystem.PortLinks.portOf(e.getKey()) != portId) continue;
+            BlockPos srcPos = e.getValue().resolve(worldPosition);
+            if (!level.hasChunkAt(srcPos)) continue;
+            if (level.getBlockEntity(srcPos) instanceof ConnectionSystem.ConnectableBlockEntity src)
+                values.add(src.getOutput(e.getValue().sourcePort()));
+        }
+        return values;
+    }
+
     private final Set<Integer> lostPorts = new HashSet<>();
 
-    protected boolean isSignalControlled(int portId) {
-        return getLinks().all().containsKey(portId) || lostPorts.contains(portId);
-    }
 }

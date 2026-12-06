@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "valkyrien_mechanic:logic_gate",
+    "valkyrien_mechanic:gas_engine",
+    "valkyrien_mechanic:thruster",
+    "valkyrien_mechanic:thruster_dummy",
+    "valkyrien_mechanic:seat"
+  ]
+}

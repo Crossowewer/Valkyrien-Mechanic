@@ -244,7 +244,7 @@ public final class ConnectionRenderer
     public static void submitPorts(PoseStack poseStack, BlockEntity blockEntity) {
         if (!isToolActive() || !(blockEntity instanceof ConnectionSystem.ConnectableBlockEntity c)) return;
         for (Port port : c.getPorts()) {
-            submit(poseStack, blockEntity.getBlockPos(), port.id(), port.x(), port.y(), port.z(), port.signal().color);
+            submit(poseStack, blockEntity.getBlockPos(), port.id(), port.x(), port.y(), port.z(), port.color());
         }
         submitLinks(poseStack, blockEntity, c);
     }
@@ -256,7 +256,7 @@ public final class ConnectionRenderer
         for (Map.Entry<Integer, ConnectionSystem.PortLinks.Link> entry : c.getLinks().all().entrySet())
         {
             ConnectionSystem.PortLinks.Link link = entry.getValue();
-            Port in = ConnectionSystem.portById(c.getPorts(), entry.getKey());
+            Port in = ConnectionSystem.portById(c.getPorts(), ConnectionSystem.PortLinks.portOf(entry.getKey()));
             BlockPos srcPos = link.resolve(be.getBlockPos());
             if (in == null || !(level.getBlockEntity(srcPos) instanceof ConnectionSystem.ConnectableBlockEntity src)) continue;
             Port out = ConnectionSystem.portById(src.getPorts(), link.sourcePort());
@@ -267,7 +267,7 @@ public final class ConnectionRenderer
                     new ConnectionSystem.PortRef(srcPos, out.id()),
                     toWorld(poseStack, in.x(), in.y(), in.z()),
                     worldOfPort(level, srcPos, out),
-                    out.signal().color));
+                    out.color()));
         }
     }
 

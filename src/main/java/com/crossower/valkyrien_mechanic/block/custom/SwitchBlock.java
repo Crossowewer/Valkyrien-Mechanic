@@ -48,8 +48,7 @@ public class SwitchBlock extends FaceAttachedHorizontalDirectionalBlock implemen
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        builder.add(POWERED);
-        builder.add(new Property[]{FACE, FACING});
+        builder.add(POWERED, FACE, FACING);
     }
     //=============================================================
 

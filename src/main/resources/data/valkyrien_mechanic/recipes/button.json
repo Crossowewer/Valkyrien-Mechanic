@@ -1,18 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    " #",
-    "=/"
+    "Lo",
+    "##"
   ],
   "key": {
+    "L": {
+      "item": "minecraft:stone_button"
+    },
+    "o": {
+      "item": "minecraft:amethyst_shard"
+    },
     "#": {
-      "item": "minecraft:yellow_stained_glass"
-    },
-    "=": {
       "item": "minecraft:iron_ingot"
-    },
-    "/": {
-      "item": "minecraft:redstone_torch"
     }
   },
   "result": {
