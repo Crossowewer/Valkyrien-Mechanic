@@ -44,3 +44,5 @@ You can learn more about the items with tooltips in game!
 ---
 
 *This mod is not affiliated with Scrap Mechanic itself or Axolot Games, this is a fan project.*
+
+*Valkyrien Mechanic's code is licensed under MIT, while all pieces of art (textures, models, logos, etc.) are under ARR.*
