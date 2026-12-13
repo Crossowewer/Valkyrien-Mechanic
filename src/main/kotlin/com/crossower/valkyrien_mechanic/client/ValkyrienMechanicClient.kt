@@ -129,6 +129,9 @@ class ValkyrienMechanicClient {
             event.registerBlockEntityRenderer(ModBlockEntities.LOGIC_GATE_BLOCK_ENTITY.get()) {context ->
                 PortsRenderer(context)
             }
+            event.registerBlockEntityRenderer(ModBlockEntities.ELECTRIC_ENGINE_BLOCK_ENTITY.get()) {context ->
+                PortsRenderer(context)
+            }
 
         }
 

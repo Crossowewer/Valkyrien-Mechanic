@@ -34,6 +34,8 @@ public class ModBlocks
             () -> new BearingBlock(BlockBehaviour.Properties.of().noOcclusion().noCollission().strength(0.35f, 20f).sound(SoundType.COPPER)));
     public static final RegistryObject<Block> GAS_ENGINE = register("gas_engine",
             () -> new GasEngineBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).noOcclusion().requiresCorrectToolForDrops().strength(2, 6)));
+    public static final RegistryObject<Block> ELECTRIC_ENGINE = register("electric_engine",
+            () -> new ElectricEngineBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).noOcclusion().requiresCorrectToolForDrops().strength(2, 6)));
     public static final RegistryObject<Block> SEAT = register("seat",
             () -> new SeatBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).noOcclusion().requiresCorrectToolForDrops().strength(2, 6)));
     public static final RegistryObject<Block> LOGIC_GATE = register("logic_gate",

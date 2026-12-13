@@ -3,6 +3,7 @@ package com.crossower.valkyrien_mechanic.block.entity;
 import com.crossower.valkyrien_mechanic.ValkyrienMechanic;
 import com.crossower.valkyrien_mechanic.block.ModBlocks;
 import com.crossower.valkyrien_mechanic.block.custom.BearingBlock;
+import com.crossower.valkyrien_mechanic.block.custom.ElectricEngineBlock;
 import com.crossower.valkyrien_mechanic.block.custom.GasEngineBlock;
 import com.crossower.valkyrien_mechanic.block.custom.LogicGateBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -41,6 +42,11 @@ public class ModBlockEntities
     public static final RegistryObject<BlockEntityType<GasEngineBlockEntity>> GAS_ENGINE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("gas_engine_block_entity",
                     () -> BlockEntityType.Builder.of(GasEngineBlockEntity::new, ModBlocks.GAS_ENGINE.get())
+                            .build(null));
+
+    public static final RegistryObject<BlockEntityType<ElectricEngineBlockEntity>> ELECTRIC_ENGINE_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("electric_engine_block_entity",
+                    () -> BlockEntityType.Builder.of(ElectricEngineBlockEntity::new, ModBlocks.ELECTRIC_ENGINE.get())
                             .build(null));
 
     public static final RegistryObject<BlockEntityType<SeatBlockEntity>> SEAT_BLOCK_ENTITY =
